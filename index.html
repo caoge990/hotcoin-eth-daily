@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta name="description" content="Hotcoin ETHUSDT 永续合约每日分时段行情研判：日线方向、4小时时段规律、资金费率、多空持仓与简化策略回测。只读行情，不接钱包、不下单。">
+  <title>ETH 永续 · 每日分时段研判</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Ξ</span>
+        <div class="brand-text">
+          <strong>ETH 永续 · 每日分时段研判</strong>
+          <span>Hotcoin · ETHUSDT 永续</span>
+        </div>
+      </div>
+      <span id="liveChip" class="status-chip is-loading"><i></i>连接中</span>
+    </div>
+    <nav class="quicknav" aria-label="页面导航">
+      <a href="#overview">今日</a>
+      <a href="#rule">日线规则</a>
+      <a href="#sessions">分时段</a>
+      <a href="#power">多空体检</a>
+      <a href="#funding">资金费</a>
+      <a href="#strategy">策略回测</a>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <div id="fallbackBanner" class="banner" hidden></div>
+
+    <section id="overview" class="card hero">
+      <div class="hero-head">
+        <div class="coin">
+          <span class="coin-icon" aria-hidden="true">Ξ</span>
+          <div>
+            <div class="eyebrow">ETH / USDT 永续</div>
+            <h1>以太坊永续</h1>
+          </div>
+        </div>
+        <div class="price-block">
+          <div id="price" class="price">--</div>
+          <div id="todayChg" class="chg-pill">--</div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div><span>今日开盘</span><b id="statOpen">--</b></div>
+        <div><span>今日最高</span><b id="statHigh">--</b></div>
+        <div><span>今日最低</span><b id="statLow">--</b></div>
+        <div><span>24h 成交额</span><b id="statVol24">--</b></div>
+      </div>
+
+      <div class="hero-foot">
+        <div><span>标记价格</span><b id="markPrice">--</b></div>
+        <div><span>指数价格</span><b id="indexPrice">--</b></div>
+        <div><span>更新于</span><b id="updateAt">--</b></div>
+      </div>
+      <p class="helper-line">页面优先直接读取 Hotcoin 官方公开行情；接口不可用时显示本地快照。日线、时段均按北京时间（UTC+8）划分。</p>
+    </section>
+
+    <section id="rule" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">01 / 日线规则</div>
+          <h2>今天按你的规则该怎么做</h2>
+        </div>
+        <span class="card-badge">阳线定多 · 阴线定空</span>
+      </div>
+      <div id="ruleBody" class="rule-body"></div>
+    </section>
+
+    <section id="sessions" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">02 / 每日分时段</div>
+          <h2>一天六个时段，钱在什么时候动</h2>
+        </div>
+        <span class="card-badge">4 小时一段</span>
+      </div>
+      <div id="sessionsBody"></div>
+    </section>
+
+    <section id="power" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">03 / 多空力量体检</div>
+          <h2>今天多头占上风，还是空头？</h2>
+        </div>
+        <span class="card-badge">不是预测</span>
+      </div>
+      <div id="powerBody"></div>
+    </section>
+
+    <section id="funding" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">04 / 资金费率</div>
+          <h2>持有多空，谁在付钱</h2>
+        </div>
+        <span class="card-badge">每 8 小时</span>
+      </div>
+      <div id="fundingBody"></div>
+    </section>
+
+    <section id="strategy" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">05 / 策略体检</div>
+          <h2>你的规则，机械执行会怎样</h2>
+        </div>
+        <span class="card-badge">规则回测</span>
+      </div>
+      <div id="strategyBody"></div>
+    </section>
+
+    <section class="card about">
+      <div class="card-head">
+        <div>
+          <div class="kicker">06 / 怎么读这页</div>
+          <h2>新手看这里</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3>“主力”能直接看到吗？</h3>
+          <p>看不到。交易所不会公开谁在控盘。这页能做的是把日线阴阳、价格结构、成交量、资金费率、多空持仓这些“脚印”摆在一起，告诉你当下哪一方更占上风，而不是预测下一根 K 线。</p>
+        </div>
+        <div>
+          <h3>收益率怎么算？</h3>
+          <p>200x 杠杆下，价格相对你的开仓均价每动 0.5%，这一腿的保证金收益率大约是 ±100%。所以在 200x 下，“收益率 +100% 就平仓重开”其实等于“价格每走 0.5% 就收割一次”。</p>
+        </div>
+        <div>
+          <h3>全仓下的“单腿收益率”</h3>
+          <p>它是按该腿保证金算的账面数字，不是账户真实盈亏。两腿方向相反，一边 +100% 时另一边往往 -100%，你的 1000 USDT 账户只赚或亏净敞口的那部分，而手续费是按两腿的名义价值照收。</p>
+        </div>
+        <div>
+          <h3>数据与安全</h3>
+          <p>数据来自 Hotcoin 公开行情接口（api-ct.hotcoin.fit）：K 线、标记价/指数价、资金费率及其历史、多空持仓。页面只读，不连接钱包、不需要 API Key、没有任何下单或签名能力。持仓量快照由定时任务每 4 小时记录一次，初始阶段 24 小时对比可能显示“样本积累中”。</p>
+        </div>
+        <div>
+          <h3>为什么回测会亏手续费？</h3>
+          <p>Hotcoin 永续 VIP0 的吃单费率是 0.06%。0.5 ETH 名义约 750–800 USDT，平仓再原地开仓一次约 0.9 USDT 手续费；如果每走 0.5% 就触发一次，一天触发 5–6 次，光手续费就是 5 USDT 左右，对 1000 USDT 本金来说非常沉重。回测里已逐笔扣除。</p>
+        </div>
+        <div>
+          <h3>风险提示</h3>
+          <p>200x 杠杆是极高风险。回测采用 1 小时 K 线推演盘中触发顺序，与真实逐笔路径一定存在偏差；“看情况加仓”和“均价差过大就不重开、等对方止损”这两条主观规则没有建模。所有内容仅用于理解行情与规则，不构成投资建议，也不承诺任何收益。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>ETH 永续 · 每日分时段研判 · 数据来源 Hotcoin 永续公开接口</p>
+      <p>只读行情分析 ｜ 不接钱包 ｜ 不下单 ｜ 不构成投资建议</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

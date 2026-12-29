@@ -1,0 +1,12 @@
+{
+  "name": "hotcoin-eth-daily",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hotcoin ETH 永续合约 · 每日分时段研判（只读行情 + 规则回测）",
+  "scripts": {
+    "collect": "node scripts/collect.js",
+    "backtest": "node scripts/backtest.js",
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js"
+  }
+}
