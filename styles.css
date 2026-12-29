@@ -1441,7 +1441,7 @@ section[id] {
 }
 
 /* ---------- 响应式 ---------- */
-@media (min-width: 480px) {
+@media (min-width: 640px) {
   .hero-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1453,13 +1453,11 @@ section[id] {
   }
   .funding-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
   .fund-stat:last-child {
     grid-column: auto;
   }
-}
-
-@media (min-width: 640px) {
   .wrap {
     padding: 20px 20px 52px;
     gap: 16px;
@@ -1510,9 +1508,6 @@ section[id] {
   .stats-table td {
     padding: 10px 10px;
   }
-  .funding-grid {
-    gap: 10px;
-  }
   .fund-stat {
     padding: 14px 13px;
   }
@@ -1530,6 +1525,13 @@ section[id] {
   .fund-explain,
   .insight-box {
     font-size: 13px;
+  }
+}
+
+@media (max-width: 560px) {
+  .compare-table th:nth-child(4),
+  .compare-table td:nth-child(4) {
+    display: none;
   }
 }
 
