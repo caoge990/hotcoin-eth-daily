@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f0e8">
-  <meta name="description" content="Hotcoin ETHUSDT 永续合约每日分时段行情研判：日线方向、4小时时段规律、资金费率、多空持仓与简化策略回测。只读行情，不接钱包、不下单。">
-  <title>ETH 永续 · 每日分时段研判</title>
+  <meta name="description" content="Hotcoin ETHUSDT 永续合约实时盘面与市场情绪：价格结构、RSI、资金费率、多空持仓、主动买卖、全网恐惧贪婪指数，以及基于当前盘面的条件化建议。只读行情，不接钱包、不下单。">
+  <title>ETH 永续 · 实时盘面与市场情绪</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,19 +15,20 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">Ξ</span>
         <div class="brand-text">
-          <strong>ETH 永续 · 每日分时段研判</strong>
-          <span>Hotcoin · ETHUSDT 永续</span>
+          <strong>ETH 永续 · 盘面与情绪</strong>
+          <span>Hotcoin · ETHUSDT · 实时情绪雷达</span>
         </div>
       </div>
       <span id="liveChip" class="status-chip is-loading"><i></i>连接中</span>
     </div>
     <nav class="quicknav" aria-label="页面导航">
-      <a href="#overview">今日</a>
-      <a href="#rule">日线规则</a>
-      <a href="#sessions">分时段</a>
-      <a href="#power">多空体检</a>
-      <a href="#funding">资金费</a>
-      <a href="#strategy">策略回测</a>
+      <a href="#overview">行情</a>
+      <a href="#market">实时盘面</a>
+      <a href="#sentiment">市场情绪</a>
+      <a href="#advice">盘面建议</a>
+      <a href="#leverage">资金杠杆</a>
+      <a href="#sessions">时段节奏</a>
+      <a href="#about">怎么读</a>
     </nav>
   </div>
 
@@ -50,112 +51,126 @@
       </div>
 
       <div class="hero-stats">
-        <div><span>今日开盘</span><b id="statOpen">--</b></div>
-        <div><span>今日最高</span><b id="statHigh">--</b></div>
-        <div><span>今日最低</span><b id="statLow">--</b></div>
+        <div><span>24h 最高</span><b id="statHigh">--</b></div>
+        <div><span>24h 最低</span><b id="statLow">--</b></div>
         <div><span>24h 成交额</span><b id="statVol24">--</b></div>
+        <div><span>本期资金费率</span><b id="statFunding">--</b></div>
       </div>
 
       <div class="hero-foot">
         <div><span>标记价格</span><b id="markPrice">--</b></div>
         <div><span>指数价格</span><b id="indexPrice">--</b></div>
+        <div><span>基差（标记−指数）</span><b id="basisPrice">--</b></div>
         <div><span>更新于</span><b id="updateAt">--</b></div>
       </div>
-      <p class="helper-line">页面优先直接读取 Hotcoin 官方公开行情；接口不可用时显示本地快照。日线、时段均按北京时间（UTC+8）划分。</p>
+      <div id="heroBrief" class="hero-brief"></div>
+      <p class="helper-line">价格与最近逐笔成交每 20 秒刷新，1 小时 K 线每 60 秒，4 小时 K 线每 5 分钟，持仓与资金费率历史每 10 分钟，全网恐惧贪婪指数每 30 分钟。数据为只读公开行情，不构成投资建议。</p>
     </section>
 
-    <section id="rule" class="card">
+    <section id="market" class="card">
       <div class="card-head">
         <div>
-          <div class="kicker">01 / 日线规则</div>
-          <h2>今天按你的规则该怎么做</h2>
+          <div class="kicker">01 / 实时盘面</div>
+          <h2>价格现在站在什么位置</h2>
         </div>
-        <span class="card-badge">阳线定多 · 阴线定空</span>
+        <span class="card-badge">趋势 · 动量 · 量能</span>
       </div>
-      <div id="ruleBody" class="rule-body"></div>
+      <div id="marketBody"></div>
+    </section>
+
+    <section id="sentiment" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">02 / 市场情绪</div>
+          <h2>多空在怕什么、贪什么</h2>
+        </div>
+        <span class="card-badge">场内数据 + 全网恐贪</span>
+      </div>
+      <div id="sentimentBody"></div>
+    </section>
+
+    <section id="advice" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">03 / 盘面建议</div>
+          <h2>现在更该等，还是该动？</h2>
+        </div>
+        <span class="card-badge">条件化提示</span>
+      </div>
+      <div id="adviceBody"></div>
+    </section>
+
+    <section id="leverage" class="card">
+      <div class="card-head">
+        <div>
+          <div class="kicker">04 / 资金与杠杆</div>
+          <h2>谁在付费，谁在加杠杆</h2>
+        </div>
+        <span class="card-badge">资金费 · 持仓量</span>
+      </div>
+      <div class="subhead"><h3>资金费率</h3><span class="sub-note">每 8 小时结算</span></div>
+      <div id="fundingBlock"></div>
+      <h3 class="chart-title">多空持仓结构</h3>
+      <div id="leverageBlock"></div>
     </section>
 
     <section id="sessions" class="card">
       <div class="card-head">
         <div>
-          <div class="kicker">02 / 每日分时段</div>
-          <h2>一天六个时段，钱在什么时候动</h2>
+          <div class="kicker">05 / 时段节奏</div>
+          <h2>一天六段，钱在什么时候动</h2>
         </div>
-        <span class="card-badge">4 小时一段</span>
+        <span class="card-badge">4 小时一段 · 北京时间</span>
       </div>
       <div id="sessionsBody"></div>
     </section>
 
-    <section id="power" class="card">
+    <section id="about" class="card about">
       <div class="card-head">
         <div>
-          <div class="kicker">03 / 多空力量体检</div>
-          <h2>今天多头占上风，还是空头？</h2>
+          <div class="kicker">06 / 新手说明</div>
+          <h2>怎么读这页</h2>
         </div>
-        <span class="card-badge">不是预测</span>
-      </div>
-      <div id="powerBody"></div>
-    </section>
-
-    <section id="funding" class="card">
-      <div class="card-head">
-        <div>
-          <div class="kicker">04 / 资金费率</div>
-          <h2>持有多空，谁在付钱</h2>
-        </div>
-        <span class="card-badge">每 8 小时</span>
-      </div>
-      <div id="fundingBody"></div>
-    </section>
-
-    <section id="strategy" class="card">
-      <div class="card-head">
-        <div>
-          <div class="kicker">05 / 策略体检</div>
-          <h2>你的规则，机械执行会怎样</h2>
-        </div>
-        <span class="card-badge">规则回测</span>
-      </div>
-      <div id="strategyBody"></div>
-    </section>
-
-    <section class="card about">
-      <div class="card-head">
-        <div>
-          <div class="kicker">06 / 怎么读这页</div>
-          <h2>新手看这里</h2>
-        </div>
+        <span class="card-badge">指标不是预测</span>
       </div>
       <div class="about-grid">
         <div>
           <h3>“主力”能直接看到吗？</h3>
-          <p>看不到。交易所不会公开谁在控盘。这页能做的是把日线阴阳、价格结构、成交量、资金费率、多空持仓这些“脚印”摆在一起，告诉你当下哪一方更占上风，而不是预测下一根 K 线。</p>
+          <p>看不到。交易所不会公开谁在控盘。这页把价格、均线、RSI、资金费率、持仓量、逐笔主动成交和全网恐惧贪婪指数放在一起，描述的是“当下多空谁更占上风、情绪偏热还是偏冷”，不是预测下一根 K 线。</p>
         </div>
         <div>
-          <h3>收益率怎么算？</h3>
-          <p>200x 杠杆下，价格相对你的开仓均价每动 0.5%，这一腿的保证金收益率大约是 ±100%。所以在 200x 下，“收益率 +100% 就平仓重开”其实等于“价格每走 0.5% 就收割一次”。</p>
+          <h3>场内情绪分怎么算？</h3>
+          <p>0–100 的加权描述分：1 小时结构 15 分、4 小时结构 20 分、RSI 动量 15 分、24 小时价格位置 10 分、资金费率历史分位 15 分、持仓量变化 15 分、瞬时主动买卖 10 分。分数越高越偏多/偏热，越低越偏空/偏冷。它不包含全网恐贪指数，也不是涨跌预言。</p>
         </div>
         <div>
-          <h3>全仓下的“单腿收益率”</h3>
-          <p>它是按该腿保证金算的账面数字，不是账户真实盈亏。两腿方向相反，一边 +100% 时另一边往往 -100%，你的 1000 USDT 账户只赚或亏净敞口的那部分，而手续费是按两腿的名义价值照收。</p>
+          <h3>资金费率与多空持仓比</h3>
+          <p>资金费率为正：多头付钱给空头，说明多头更愿意付费持仓；为负则反过来。读数极高/极低可能代表拥挤。多空持仓比来自 /contracts 的多、空未平仓 ETH 数量；比值小于 1 只是空头持仓更多，其中可能包含对冲盘，不能单独当看空信号。</p>
         </div>
         <div>
-          <h3>数据与安全</h3>
-          <p>数据来自 Hotcoin 公开行情接口（api-ct.hotcoin.fit）：K 线、标记价/指数价、资金费率及其历史、多空持仓。页面只读，不连接钱包、不需要 API Key、没有任何下单或签名能力。持仓量快照由定时任务每 4 小时记录一次，初始阶段 24 小时对比可能显示“样本积累中”。</p>
+          <h3>持仓量变化怎么看？</h3>
+          <p>本页每 4 小时记录一次持仓快照，再取约 24 小时前的样本和现在比较：价涨仓增偏多，价跌仓增偏空；价涨仓减/价跌仓减多空回补或离场，方向性弱一些。Hotcoin 公开接口没有爆仓明细和历史多空比时间序列，所以没有做爆仓数据。</p>
         </div>
         <div>
-          <h3>为什么回测会亏手续费？</h3>
-          <p>Hotcoin 永续 VIP0 的吃单费率是 0.06%。0.5 ETH 名义约 750–800 USDT，平仓再原地开仓一次约 0.9 USDT 手续费；如果每走 0.5% 就触发一次，一天触发 5–6 次，光手续费就是 5 USDT 左右，对 1000 USDT 本金来说非常沉重。回测里已逐笔扣除。</p>
+          <h3>瞬时主动买卖 &amp; 全网恐贪</h3>
+          <p>主动买卖来自 Hotcoin 最近返回的约 100 笔逐笔成交，通常只覆盖十几秒，只能当短线脉搏，不能代表全天资金流向。全网恐惧贪婪指数来自 alternative.me（日度，0–100）：极度恐惧既可能继续下跌，也可能酝酿反弹，单独使用很容易误判。</p>
+        </div>
+        <div>
+          <h3>数据、更新与安全</h3>
+          <p>数据来自 Hotcoin 永续公开行情接口（api-ct.hotcoin.fit）和 alternative.me 恐惧贪婪指数。页面只读：不连接钱包、不需要 API Key、没有任何下单或签名能力。价格/逐笔成交约每 20 秒刷新，1h K 线每 60 秒，4h K 线每 5 分钟，持仓/资金费率历史每 10 分钟，恐贪指数每 30 分钟。</p>
+        </div>
+        <div>
+          <h3>建议怎么用？</h3>
+          <p>“盘面建议”是规则化的条件提示，只说明当前趋势、位置、情绪和杠杆的组合更偏向哪种情形；它不是交易指令，也不是收益承诺。行情变化很快，信号也可能互相矛盾。</p>
         </div>
         <div>
           <h3>风险提示</h3>
-          <p>200x 杠杆是极高风险。回测采用 1 小时 K 线推演盘中触发顺序，与真实逐笔路径一定存在偏差；“看情况加仓”和“均价差过大就不重开、等对方止损”这两条主观规则没有建模。所有内容仅用于理解行情与规则，不构成投资建议，也不承诺任何收益。</p>
+          <p>合约是高风险工具，200x 全仓尤其危险。任何指标都可能失效；在极端行情里，流动性和滑点也会让结果和页面读数不同。所有内容仅用于理解行情与情绪，不构成投资建议。请不要用借来的钱或生活必需资金交易。</p>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <p>ETH 永续 · 每日分时段研判 · 数据来源 Hotcoin 永续公开接口</p>
+      <p>ETH 永续 · 实时盘面与市场情绪 · 数据来源 Hotcoin 永续公开接口 + alternative.me</p>
       <p>只读行情分析 ｜ 不接钱包 ｜ 不下单 ｜ 不构成投资建议</p>
     </footer>
   </main>

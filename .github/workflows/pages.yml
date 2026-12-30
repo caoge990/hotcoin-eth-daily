@@ -31,10 +31,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: Collect snapshot and refresh backtest
+      - name: Collect market snapshot
         run: |
           node scripts/collect.js
-          node scripts/backtest.js
 
       - name: Commit new data (if any)
         run: |

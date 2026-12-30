@@ -91,6 +91,28 @@ async function main() {
   );
   if (!eth) throw new Error('contracts 接口里没有找到 ETH/USDT 永续');
 
+  // 全网恐惧贪婪指数（alternative.me 日度数据，外部情绪参考）
+  let fearGreed = [];
+  try {
+    const fngRes = await fetch('https://api.alternative.me/fng/?limit=8', {
+      headers: { 'User-Agent': 'hotcoin-eth-daily/1.1 (read-only)', Accept: 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (fngRes.ok) {
+      const fngJson = await fngRes.json();
+      fearGreed = (Array.isArray(fngJson.data) ? fngJson.data : [])
+        .map((r) => ({
+          t: Number(r.timestamp) * 1000,
+          value: Number(r.value),
+          label: String(r.value_classification || ''),
+        }))
+        .filter((x) => Number.isFinite(x.t) && Number.isFinite(x.value))
+        .sort((a, b) => a.t - b.t);
+    }
+  } catch (e) {
+    console.warn('[collect] fear & greed fetch failed:', e && e.message ? e.message : e);
+  }
+
   const daily = parseCandles(dayRes.data);
   const fourHour = parseCandles(h4Res.data);
   const hourly = parseCandles(h1Res.data);
@@ -143,6 +165,7 @@ async function main() {
     },
     candles: { day: daily, h4: fourHour, h1: hourly },
     fundingHistory,
+    fearGreed,
   };
   writeJson(SNAPSHOT_FILE, snapshot);
 
